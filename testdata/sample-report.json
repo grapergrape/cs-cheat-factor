@@ -1,0 +1,170 @@
+{
+  "id": "match_sample00000000000000",
+  "fileName": "sample.dem",
+  "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mapName": "de_mirage",
+  "serverName": "Sample fixture",
+  "demoBuild": 0,
+  "tickRate": 64,
+  "durationSeconds": 2142.5,
+  "rounds": 22,
+  "analyzedAt": "2026-07-21T12:00:00Z",
+  "analyzerVersion": "0.2.0-features",
+  "featureVersion": "features-v2",
+  "rulesVersion": "rules-v2-reliability",
+  "visibility": {
+    "status": "fallback",
+    "source": "demo-spotted-and-kill-flags",
+    "limitations": "No map collision geometry was configured; spotted state is not true line of sight."
+  },
+  "players": [
+    {
+      "steamId": "76561190000000001",
+      "name": "Sample Player",
+      "lastSide": "CT",
+      "isBot": false,
+      "stats": {
+        "kills": 21,
+        "deaths": 15,
+        "shots": 102,
+        "hits": 48,
+        "damage": 2210,
+        "headshots": 11,
+        "wallbangKills": 1,
+        "throughSmokeKills": 0,
+        "blindKills": 0,
+        "noScopeKills": 0,
+        "roundsPlayed": 22,
+        "linkedShots": 44,
+        "damageEvents": 48,
+        "jumps": 14,
+        "firstShots": 31,
+        "accurateFirstShots": 10,
+        "onTargetFirstShots": 18,
+        "acquisitionSamples": 16,
+        "fastAcquisitions": 2,
+        "snapEvents": 2,
+        "unspottedCloseShots": 2,
+        "jumpOpportunities": 8,
+        "perfectJumps": 2,
+        "medianAcquisitionMs": 109.4,
+        "acquisitionDeviationMs": 28.1
+      },
+      "scores": {
+        "aim": 19,
+        "trigger": 22,
+        "movement": 4,
+        "awareness": 1,
+        "statistical": 11
+      },
+      "overallScore": 22,
+      "reviewPriority": 22,
+      "coverage": 46,
+      "familyScores": {
+        "rage": 0,
+        "aim": 19,
+        "trigger": 22,
+        "information": 1,
+        "movement": 4,
+        "statistical": 11
+      },
+      "detectors": [
+        {
+          "id": "aim.snap",
+          "name": "Victim-linked snap motion",
+          "family": "aim",
+          "score": 8,
+          "reliability": 79,
+          "status": "available",
+          "opportunities": 44,
+          "positives": 2,
+          "explanation": "2 snap-like transitions in 44 victim-linked opportunities.",
+          "limitations": "Demo frame spacing, sensitivity and target association affect angular-speed estimates.",
+          "evidenceKinds": ["snap-like-motion"]
+        }
+      ],
+      "features": {
+        "schemaVersion": "features-v2",
+        "coverage": {
+          "aliveFrames": 61820,
+          "validViewFrames": 61796,
+          "validTargetFrames": 50540,
+          "weaponFireEvents": 102,
+          "shotsWithVictimContext": 44,
+          "unlinkedDamageEvents": 1
+        },
+        "aim": {
+          "victimLinkedSamples": 44,
+          "victimLinkedFirstShotSamples": 18,
+          "victimLinkedOnTarget": 18,
+          "victimLinkedFirstShotOnTarget": 9,
+          "victimLinkedVeryAccurate": 10,
+          "victimLinkedFirstShotVeryAccurate": 5,
+          "victimLinkedSnaps": 2,
+          "victimLinkedFirstShotSnaps": 1,
+          "victimAcquisitionSamples": 16,
+          "victimFirstShotAcquisitionSamples": 8,
+          "fastVictimAcquisitions": 2,
+          "fastVictimFirstShotAcquisitions": 1,
+          "targetSwitches": 12,
+          "fastTargetSwitches": 1,
+          "medianVictimAcquisitionMs": 109.4
+        },
+        "view": {
+          "samples": 61796,
+          "validIntervals": 61020,
+          "highYawSpeedSamples": 4,
+          "maxYawSpeedDps": 842.3
+        },
+        "weapons": [
+          {
+            "name": "AK47",
+            "class": "rifle",
+            "shots": 62,
+            "linkedShots": 29,
+            "hits": 31,
+            "kills": 13,
+            "headshots": 7
+          }
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "side": "T",
+            "kills": 1,
+            "deaths": 0,
+            "shots": 5,
+            "hits": 2,
+            "damage": 104,
+            "maxYawSpeedDps": 390.2
+          }
+        ]
+      },
+      "model": {
+        "status": "not-configured"
+      },
+      "confidence": "medium",
+      "label": "low signal",
+      "diagnostics": [],
+      "evidence": [
+        {
+          "kind": "victim-linked-snap",
+          "severity": "review",
+          "round": 9,
+          "tick": 48211,
+          "timeSeconds": 812.3,
+          "description": "A fast angular transition ended on the player actually damaged by this shot.",
+          "metrics": {
+            "angularSpeedDegreesPerSecond": 622.4,
+            "viewMovementDegrees": 31.12,
+            "intervalMs": 50,
+            "victimErrorDegrees": 0.54
+          }
+        }
+      ]
+    }
+  ],
+  "parserWarnings": [],
+  "importantNotice": "Review priority is a behavioral triage index, not proof of cheating or a ban recommendation. Review event evidence, coverage, detector limitations, and multiple matches.",
+  "analysisComplete": true
+}

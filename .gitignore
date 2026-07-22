@@ -1,0 +1,26 @@
+# Runtime data and uploaded demos
+data/
+watched-demos/*
+!watched-demos/.gitkeep
+*.dem
+*.dem.bz2
+
+# Local configuration
+.env
+config/rules.local.json
+
+# Build output
+bin/
+dist/
+coverage.out
+*.exe
+*.test
+
+# Local browser-test artifacts
+.playwright-mcp/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

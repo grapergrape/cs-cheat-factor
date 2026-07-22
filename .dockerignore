@@ -1,0 +1,10 @@
+.git
+.github
+.env
+data
+watched-demos
+bin
+dist
+*.dem
+*.dem.bz2
+coverage.out

@@ -1,0 +1,21 @@
+{
+  "version": "cs2-geometry-v1",
+  "map": "de_test",
+  "source": "synthetic documentation fixture; not a Valve map asset",
+  "triangles": [
+    {
+      "a": [128, -64, 0],
+      "b": [128, 64, 0],
+      "c": [128, 64, 128],
+      "material": "concrete",
+      "penetrable": false
+    },
+    {
+      "a": [128, -64, 0],
+      "b": [128, 64, 128],
+      "c": [128, -64, 128],
+      "material": "concrete",
+      "penetrable": false
+    }
+  ]
+}

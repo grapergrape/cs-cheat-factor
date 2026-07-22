@@ -1,0 +1,69 @@
+{
+  "version": "detector-regression-v1",
+  "cases": [
+    {
+      "name": "Valve Inferno rage-spin stack, 2026-07-14",
+      "demoFile": "cs2-verified-candidate-3831241873926652040.dem",
+      "sha256": "420c361e40e3b034c25f3d2beac15bd64790366c2c602a1487334557a30061c3",
+      "source": "https://www.reddit.com/r/ohnePixel/comments/1uwlgmu/fullstack_cheaters_in_premier_a_full_5stack_of/",
+      "players": [
+        {
+          "steamId": "76561198722790621",
+          "minimumReviewPriority": 90,
+          "minimumLinkedShots": 15,
+          "minimumViewMismatches": 15,
+          "minimumDetectorScores": {
+            "rage.spin": 70,
+            "rage.view-mismatch": 80,
+            "rage.outcome-conjunction": 90
+          }
+        },
+        {
+          "steamId": "76561199856229188",
+          "minimumReviewPriority": 95,
+          "minimumLinkedShots": 16,
+          "minimumViewMismatches": 16,
+          "minimumDetectorScores": {
+            "rage.spin": 70,
+            "rage.view-mismatch": 80,
+            "rage.outcome-conjunction": 95
+          }
+        },
+        {
+          "steamId": "76561198734990769",
+          "minimumReviewPriority": 95,
+          "minimumLinkedShots": 12,
+          "minimumViewMismatches": 12,
+          "minimumDetectorScores": {
+            "rage.spin": 70,
+            "rage.view-mismatch": 80,
+            "rage.outcome-conjunction": 95
+          }
+        },
+        {
+          "steamId": "76561198445809076",
+          "maximumReviewPriority": 30
+        }
+      ]
+    },
+    {
+      "name": "Public Inferno legitimate baseline fragment",
+      "demoFile": "pivosquad-vs-re-de-m1-inferno-p2.dem",
+      "sha256": "8a173e8b2db3377730de14c2be613e75a465aad87683bf47e44e55e2f3ffad7c",
+      "source": "public tournament demo fixture",
+      "maximumAnyPlayerPriority": 30,
+      "players": [
+        {
+          "steamId": "76561198032889356",
+          "maximumReviewPriority": 20,
+          "minimumLinkedShots": 10
+        },
+        {
+          "steamId": "76561198063665687",
+          "maximumReviewPriority": 20,
+          "minimumLinkedShots": 10
+        }
+      ]
+    }
+  ]
+}

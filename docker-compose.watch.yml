@@ -1,0 +1,6 @@
+services:
+  app:
+    environment:
+      CS2_DEMO_WATCH_DIR: /watch
+    volumes:
+      - ${CS2_DEMO_WATCH_DIR:-./watched-demos}:/watch:ro

@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+    image: cs2-demo-reviewer:local
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ADDR: 0.0.0.0:8080
+      DATA_DIR: /app/data
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-750}
+      WORKERS: ${WORKERS:-1}
+      KEEP_DEMOS: ${KEEP_DEMOS:-false}
+      RULES_FILE: ${RULES_FILE:-}
+      WATCH_INTERVAL: ${WATCH_INTERVAL:-10s}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MODEL_FILE: ${MODEL_FILE:-}
+      MAP_GEOMETRY_DIR: ${MAP_GEOMETRY_DIR:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

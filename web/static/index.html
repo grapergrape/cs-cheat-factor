@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0c0f">
+  <meta name="description" content="Analyze CS2 demos locally and review player-level signals and timestamps">
+  <title>CS2 Demo Reviewer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080a0b'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23f0a33a' stroke-width='3'/%3E%3Cpath d='M32 5v17m0 20v17M5 32h17m20 0h17' stroke='%23e7eae6' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=7">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <circle cx="24" cy="24" r="11"></circle>
+              <path d="M24 3v11M24 34v11M3 24h11M34 24h11"></path>
+              <path class="brand-mark-accent" d="M24 18v12M18 24h12"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>CS2 Demo Reviewer</h1>
+            <p class="brand-kicker">Replay analysis</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Application sections">
+        <button class="tab active" data-view="dashboard" type="button" aria-current="page">Overview</button>
+        <button class="tab" data-view="matches" type="button">Matches</button>
+        <button class="tab" data-view="players" type="button">Players</button>
+        <button class="tab" data-view="about" type="button">About</button>
+      </nav>
+
+      <div class="header-telemetry">
+        <div class="system-status" id="system-status" aria-live="polite">Connecting</div>
+        <div class="telemetry-item telemetry-build">
+          <span>Analyzer</span>
+          <strong id="engine-version">Loading</strong>
+        </div>
+        <p class="sidebar-note">Runs locally. No telemetry or cloud storage.</p>
+      </div>
+    </header>
+
+    <div class="app-workspace">
+
+      <main class="app-main">
+        <section class="notice protocol-notice" aria-label="Important limitation">
+          <div class="notice-code">i</div>
+          <div>
+            <strong>Review signal, not a verdict.</strong>
+            Scores point to replay moments worth checking. They are not cheating probabilities or proof.
+          </div>
+        </section>
+
+    <section id="view-dashboard" class="view active">
+      <section class="workspace-heading dashboard-heading">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h2>Overview</h2>
+          <p>Analyze a replay, then inspect the players and moments that need attention.</p>
+        </div>
+      </section>
+      <div class="dashboard-grid">
+        <section class="panel upload-panel panel-accent">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">New report</p>
+              <h2>Analyze a demo</h2>
+              <p class="panel-subtitle">Choose a CS2 replay to build a local review report.</p>
+            </div>
+            <span class="pill" id="upload-limit">Loading limit</span>
+          </div>
+          <label class="drop-zone" id="drop-zone" for="demo-file">
+            <input id="demo-file" type="file" accept=".dem,.bz2" hidden>
+            <span class="drop-reticle" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <path d="M18 7h19l10 10v40H18z"></path>
+                <path d="M37 7v11h10M32 45V27M25 34l7-7 7 7"></path>
+              </svg>
+            </span>
+            <span class="drop-copy">
+              <strong>Drop a demo here, or browse</strong>
+              <span>Supports .dem and .dem.bz2 files</span>
+            </span>
+            <span class="drop-action">Browse files</span>
+          </label>
+          <div class="upload-feedback" id="upload-feedback" role="status" aria-live="polite"></div>
+          <div class="ingest-footnote">
+            <span>Processed on this computer</span>
+            <span>Raw demo deleted after analysis</span>
+          </div>
+        </section>
+
+        <section class="panel overview-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Library</p>
+              <h2>Your local data</h2>
+              <p class="panel-subtitle">Reports stored by this app.</p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><small>Matches</small><span id="metric-matches">0</span></div>
+            <div class="metric"><small>Players</small><span id="metric-players">0</span></div>
+            <div class="metric"><small>In progress</small><span id="metric-active">0</span></div>
+          </div>
+          <div class="overview-details" id="overview-details"></div>
+        </section>
+      </div>
+
+      <div class="dashboard-lower-grid">
+      <section class="panel queue-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Analysis</p>
+            <h2>Queue</h2>
+          </div>
+          <button class="secondary small" id="refresh-jobs" type="button">Refresh</button>
+        </div>
+        <div id="jobs-list" class="stack empty-state">Initializing queue…</div>
+      </section>
+
+      <section class="panel recent-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>Recent reports</h2>
+          </div>
+          <button class="link-button" data-switch-view="matches" type="button">View all <span>→</span></button>
+        </div>
+        <div id="recent-matches" class="card-grid empty-state">Scanning archive…</div>
+      </section>
+      </div>
+    </section>
+
+    <section id="view-matches" class="view">
+      <section class="workspace-heading">
+        <div>
+          <p class="eyebrow">Match history</p>
+          <h2>Analyzed demos</h2>
+          <p>Every locally processed replay, newest first.</p>
+        </div>
+        <button class="secondary small" id="refresh-matches" type="button">Refresh</button>
+      </section>
+      <section class="panel archive-panel">
+        <div class="archive-toolbar">
+          <div>
+            <span class="toolbar-label">Reports</span>
+            <span class="toolbar-readout">Newest first</span>
+          </div>
+        </div>
+        <div id="matches-list" class="card-grid empty-state">Scanning archive…</div>
+      </section>
+    </section>
+
+    <section id="view-players" class="view">
+      <section class="workspace-heading responsive-heading">
+        <div>
+          <p class="eyebrow">Player history</p>
+          <h2>Players</h2>
+          <p>Profiles built from demos analyzed on this computer.</p>
+        </div>
+        <label class="search-label"><span>Search</span><input id="player-search" type="search" placeholder="Name or Steam ID"><b aria-hidden="true">⌕</b></label>
+      </section>
+      <section class="panel player-index-panel">
+        <div class="archive-toolbar">
+          <div><span class="toolbar-label">Player profiles</span><span class="toolbar-readout">Median score and match history</span></div>
+        </div>
+        <div id="players-list" class="table-wrap empty-state">Scanning identities…</div>
+      </section>
+    </section>
+
+    <section id="view-about" class="view">
+      <section class="workspace-heading">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>How scoring works</h2>
+          <p>What this tool measures and where its conclusions stop.</p>
+        </div>
+      </section>
+      <section class="panel prose about-panel" id="about-content">
+        <p class="eyebrow">Configuration</p>
+        <h2>Loading…</h2>
+      </section>
+    </section>
+      </main>
+
+      <footer class="app-footer">CS2 Demo Reviewer · Local replay analysis</footer>
+    </div>
+  </div>
+
+  <dialog id="detail-dialog" class="detail-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div id="dialog-title"></div>
+        <button id="dialog-close" class="icon-button" type="button" aria-label="Close details">×</button>
+      </div>
+      <div id="dialog-content" class="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <template id="loading-template">
+    <div class="loading-row"><span class="spinner" aria-hidden="true"></span><span>Loading…</span></div>
+  </template>
+
+  <script src="/app.js?v=7" defer></script>
+</body>
+</html>

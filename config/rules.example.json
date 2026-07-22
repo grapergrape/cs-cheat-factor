@@ -1,0 +1,66 @@
+{
+  "version": "rules-v2-reliability",
+  "sampleMinimums": {
+    "aimFirstShots": 8,
+    "triggerAcquisitions": 8,
+    "movementJumps": 8,
+    "statisticalShots": 30,
+    "statisticalKills": 5
+  },
+  "thresholds": {
+    "snapRateReview": 0.08,
+    "snapRateStrong": 0.35,
+    "accurateFirstShotReview": 0.25,
+    "accurateFirstShotStrong": 0.65,
+    "fastAcquisitionRateReview": 0.08,
+    "fastAcquisitionRateStrong": 0.45,
+    "medianAcquisitionReviewMs": 130,
+    "medianAcquisitionStrongMs": 45,
+    "perfectJumpRateReview": 0.35,
+    "perfectJumpRateStrong": 0.85,
+    "unspottedShotRateReview": 0.08,
+    "unspottedShotRateStrong": 0.35,
+    "hitRateReview": 0.38,
+    "hitRateStrong": 0.70,
+    "headshotRateReview": 0.45,
+    "headshotRateStrong": 0.85
+  },
+  "weights": {
+    "aim": 0.45,
+    "trigger": 0.25,
+    "movement": 0.10,
+    "awareness": 0.10,
+    "statistical": 0.10
+  },
+  "caps": {
+    "movement": 70,
+    "awareness": 45,
+    "statistical": 55
+  },
+  "reliability": {
+    "aimSamples": 12,
+    "triggerSamples": 12,
+    "movementSamples": 12,
+    "statisticalShots": 25,
+    "killSamples": 10,
+    "viewSamples": 128
+  },
+  "rageGuardrail": {
+    "minimumKills": 12,
+    "noScopeKillRate": 0.6,
+    "wallbangKillRate": 0.4,
+    "smokeKillRate": 0.15,
+    "hitRate": 0.75,
+    "killDeathRatio": 5.0,
+    "reviewSignals": 2,
+    "strongSignals": 3,
+    "minimumContextSignals": 1,
+    "viewMismatchDegrees": 45,
+    "viewMismatchRate": 0.5,
+    "minimumVictimLinks": 5
+  },
+  "fusion": {
+    "corroborationThreshold": 40,
+    "corroborationBonus": 8
+  }
+}
